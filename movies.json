@@ -1,0 +1,669 @@
+{
+ "note": "Poster và thông tin dự phòng. Danh sách chính đọc từ Google Sheet.",
+ "movies": [
+  {
+   "id": 1,
+   "title": "Flying over the cuckoo's nest",
+   "year": "1975",
+   "director": "Miloš Forman",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/26/One_Flew_Over_the_Cuckoo%27s_Nest_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/One_Flew_Over_the_Cuckoo%27s_Nest_%28film%29"
+  },
+  {
+   "id": 2,
+   "title": "Tìm kiếm tài năng âm phủ",
+   "year": "2024",
+   "director": "John Hsu",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/03/Deadtalentssocietyposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Dead_Talents_Society"
+  },
+  {
+   "id": 3,
+   "title": "Big World",
+   "year": "2024",
+   "director": "Yang Lina",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/zh/a/ad/Big_World_poster.jpg",
+   "poster_page": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E5%B0%8F%E7%9A%84%E6%88%91_(%E7%94%B5%E5%BD%B1)"
+  },
+  {
+   "id": 4,
+   "title": "Mãn Giang Hồng",
+   "year": "2023",
+   "director": "Trương Nghệ Mưu",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a6/Full_River_Red_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Full_River_Red"
+  },
+  {
+   "id": 5,
+   "title": "Dương Quang Phổ Chiếu",
+   "year": "2019",
+   "director": "Chung Mong-hong",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/9a/A_Sun_2019.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/A_Sun"
+  },
+  {
+   "id": 6,
+   "title": "Người đi bộ trên vách đá",
+   "year": "2021",
+   "director": "Trương Nghệ Mưu",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/87/Impasse.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Cliff_Walkers"
+  },
+  {
+   "id": 7,
+   "title": "Nhất đại tông sư",
+   "year": "2013",
+   "director": "Vương Gia Vệ",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/23/The_Grandmaster_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Grandmaster_%28film%29"
+  },
+  {
+   "id": 8,
+   "title": "Indochine",
+   "year": "1992",
+   "director": "Régis Wargnier",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/29/Indochine-movie-poster-1992-french.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Indochine_%28film%29"
+  },
+  {
+   "id": 9,
+   "title": "The Other Boleyn Girl",
+   "year": "2008",
+   "director": "Justin Chadwick",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/7/75/Other_boleyn_girl_post.jpg",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Other_Boleyn_Girl_(2008_film)"
+  },
+  {
+   "id": 10,
+   "title": "The Lover",
+   "year": "1992",
+   "director": "Jean-Jacques Annaud",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/b/b8/The-Lover-poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Lover_%281992_film%29"
+  },
+  {
+   "id": 11,
+   "title": "Tiểu yêu quái núi Lãng Lãng",
+   "year": "2025",
+   "director": "Shui Yu",
+   "score": 9.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/28/Nobody_2025_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Nobody_%282025_film%29"
+  },
+  {
+   "id": 12,
+   "title": "Bugonia",
+   "year": "2025",
+   "director": "Yorgos Lanthimos",
+   "score": 8.5,
+   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Aristee.png/500px-Aristee.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "poster_page": "https://en.wikipedia.org/wiki/Bugonia"
+  },
+  {
+   "id": 13,
+   "title": "No other choice",
+   "year": "2025",
+   "director": "Park Chan-wook",
+   "score": 9.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/12/No_Other_Choice_film_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/No_Other_Choice"
+  },
+  {
+   "id": 14,
+   "title": "Incendies",
+   "year": "2010",
+   "director": "Denis Villeneuve",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a0/Incendies.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Incendies"
+  },
+  {
+   "id": 15,
+   "title": "Mùa hè chiều thẳng đứng",
+   "year": "2000",
+   "director": "Trần Anh Hùng",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/52/The_Vertical_Ray_of_the_Sun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Vertical_Ray_of_the_Sun"
+  },
+  {
+   "id": 16,
+   "title": "Dunkirk",
+   "year": "2017",
+   "director": "Christopher Nolan",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/15/Dunkirk_Film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Dunkirk_%282017_film%29"
+  },
+  {
+   "id": 17,
+   "title": "Hoppers",
+   "year": "2026",
+   "director": "Daniel Chong",
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/6c/Hoppers_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Hoppers_%28film%29"
+  },
+  {
+   "id": 18,
+   "title": "Thỏ ơi",
+   "year": "2026",
+   "director": "Trấn Thành",
+   "score": 5.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/b/b3/Tho_oi_poster.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Th%E1%BB%8F_%C6%A1i%21%21"
+  },
+  {
+   "id": 19,
+   "title": "Oldboy",
+   "year": "2013",
+   "director": "Park Chan-wook",
+   "review": "Lòng thù hận có thể đưa một người di xa tới đâu? \nLee Woo Jin là phản diện của bộ phim, nhưng ngược lại, Oh Dae Soo cũng là phản diện khó chịu nhất trong cuộc đời của Lee. Bi kịch bắt nguồn từ việc Oh chứng kiến Lee và chị gái vụng trộm trong lớp học bỏ hoang, Oh đem chuyện này kể với người bạn thân của mình. Bản thân Oh không có một chút ý niệm về việc câu chuyện sẽ biến thành lời đồn ác ý rằng chị gái Lee mang bầu với em trai, sau cùng chính cô cũng tin là như thế, cô chọn chấm dứt cuộc sống quá nhiều đàm tiếu của mình ngay trước mắt em trai. Nụ cười cuối cùng chị gái để lại ám ảnh Lee suốt phần đời còn lại, Lee chọn tiếp tục tồn tại để trả thù, mặc cho một nửa phần hồn đã chìm xuống sông cùng chị gái ngay ngày hôm ấy.   \nHơn 15 năm cho một kịch bản hoàn mỹ để đòi lại công lý cho người chị gái, và nó ám ảnh tới mức trở thành động lực tồn tại duy nhất của hắn. Lee bắt Oh phải trải qua đúng những gì mà hắn và chị gái đã rơi vào - một mối tình loạn luân không ai chọn mắc phải. Khoảnh khắc Oh khám phá ra toàn bộ sự thật cũng là lúc Lee mất hết động lực sống, hắn kết liễu đời mình ngay trước mắt Oh, để lại Oh cùng đống bi kịch trong mối tình loạn luân với con gái mình.",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/67/Oldboykoreanposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Oldboy_%282003_film%29"
+  },
+  {
+   "id": 20,
+   "title": "Xuân, Hạ, Thu, Đông rồi lại Xuân",
+   "year": "2003",
+   "director": "Kim Ki-duk",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/40/SpringSummerFall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Spring%2C_Summer%2C_Fall%2C_Winter..._and_Spring"
+  },
+  {
+   "id": 21,
+   "title": "Attack on Titan: The Last Attack",
+   "year": "2025",
+   "director": "Yuzuru Tachikawa",
+   "score": 10.0,
+   "poster": "https://media.kitsu.app/anime/49129/poster_image/large-ef4e163fb7b6d793fcfb309419716686.jpeg",
+   "poster_page": "https://kitsu.app/anime/49129"
+  },
+  {
+   "id": 22,
+   "title": "The others",
+   "year": "2001",
+   "director": "Kiyoshi Kurosawa",
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/4c/TheOthers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Others_%282001_film%29"
+  },
+  {
+   "id": 23,
+   "title": "Song Lang",
+   "year": "2018",
+   "director": "Leon Lê",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/c7/Song_Lang_phim_dien_anh_vn.png?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Song_lang_%28phim%29"
+  },
+  {
+   "id": 24,
+   "title": "The Prestige",
+   "year": "2006",
+   "director": "Christopher Nolan",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/d2/Prestige_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Prestige"
+  },
+  {
+   "id": 25,
+   "title": "Đại tiệc trăng máu 8",
+   "year": "2026",
+   "director": "Phan Gia Nhật Linh",
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/2/29/Dttm8.jpg",
+   "poster_page": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i_ti%E1%BB%87c_tr%C4%83ng_m%C3%A1u_8"
+  },
+  {
+   "id": 26,
+   "title": "Decision to leave",
+   "year": "2022",
+   "director": "Park Chan-wook",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/82/Decision_to_Leave_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Decision_to_Leave"
+  },
+  {
+   "id": 27,
+   "title": "Up stream",
+   "year": "2024",
+   "director": "Xu Zheng",
+   "score": 6.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/zh/e/eb/Upstream_2024_film_poster.webp",
+   "poster_page": "https://zh.wikipedia.org/wiki/%E9%80%86%E8%A1%8C%E4%BA%BA%E7%94%9F"
+  },
+  {
+   "id": 28,
+   "title": "Mai",
+   "year": "2024",
+   "director": "Trấn Thành",
+   "score": 6.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/36/Mai_2024_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mai_%282024_film%29"
+  },
+  {
+   "id": 29,
+   "title": "A tale of two sisters",
+   "year": "2003",
+   "director": "Kim Jee-woon",
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/21/A_Tale_of_Two_Sisters_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Sisters"
+  },
+  {
+   "id": 30,
+   "title": "La casa",
+   "year": "2022",
+   "director": "Paloma Baeza, Emma De Swaef, Niki Lindroth von Bahr",
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/3a/The_House_%282022_film%29.jpeg",
+   "poster_page": "https://en.wikipedia.org/wiki/The_House_(TV_special)"
+  },
+  {
+   "id": 31,
+   "title": "Goat",
+   "year": "2026",
+   "director": "Tyree Dillihay",
+   "score": 5.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/e/e5/GOAT_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Goat_%282026_film%29"
+  },
+  {
+   "id": 32,
+   "title": "Red notice",
+   "year": "2021",
+   "director": "Rawson Marshall Thurber",
+   "score": 5.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/0c/Red_Notice_-_film_promotional_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Red_Notice_%28film%29"
+  },
+  {
+   "id": 33,
+   "title": "Past lives",
+   "year": "2023",
+   "director": "Celine Song",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/da/Past_Lives_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Past_Lives_%28film%29"
+  },
+  {
+   "id": 34,
+   "title": "The silence of the lambs",
+   "year": "1991",
+   "director": "Jonathan Demme",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/86/The_Silence_of_the_Lambs_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_%28film%29"
+  },
+  {
+   "id": 35,
+   "title": "Culi không bao giờ khóc",
+   "year": "2024",
+   "director": "Phạm Ngọc Lân",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/b/bb/Cu_li_kh%C3%B4ng_bao_gi%E1%BB%9D_kh%C3%B3c_-_Cu_Li_Never_Cries_%28international_poster%29.png?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Cu_li_kh%C3%B4ng_bao_gi%E1%BB%9D_kh%C3%B3c"
+  },
+  {
+   "id": 36,
+   "title": "Obsession",
+   "year": "2026",
+   "director": "Curry Barker",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/05/Obsession_theatrical_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Obsession_%282025_film%29"
+  },
+  {
+   "id": 37,
+   "title": "Vô gian đạo",
+   "year": "2002",
+   "director": "Andrew Lau, Alan Mak",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5e/Infernal_Affairs_%282002_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Infernal_Affairs"
+  },
+  {
+   "id": 38,
+   "title": "Don't look up",
+   "year": "2023",
+   "director": "Adam McKay",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5c/Don%27t_Look_Up_2021_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Don%27t_Look_Up"
+  },
+  {
+   "id": 39,
+   "title": "Taxi driver",
+   "year": "1976",
+   "director": "Martin Scorsese",
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/33/Taxi_Driver_%281976_film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Taxi_Driver"
+  },
+  {
+   "id": 40,
+   "title": "Trừ tam hại",
+   "year": "2023",
+   "director": "Giddens Ko (Kha Cảnh Đằng)",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/cd/ThePigTheSnakeThePigeonPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Pig%2C_the_Snake_and_the_Pigeon"
+  },
+  {
+   "id": 41,
+   "title": "Ngược dòng thời gian để yêu anh",
+   "year": "2018",
+   "director": "Adisorn Tresirikasem",
+   "review": "Phim thuần giải trí, không đọng lại nhiều.",
+   "score": 5.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/c2/NguocDongThoiGianDeYeuAnh.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%A3c_d%C3%B2ng_th%E1%BB%9Di_gian_%C4%91%E1%BB%83_y%C3%AAu_anh_%28b%E1%BA%A3n_truy%E1%BB%81n_h%C3%ACnh%29"
+  },
+  {
+   "id": 42,
+   "title": "Công chúa Mononoke",
+   "year": "1997",
+   "director": "Hayao Miyazaki",
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8c/Princess_Mononoke_Japanese_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Princess_Mononoke"
+  },
+  {
+   "id": 43,
+   "title": "Tiệc trăng máu",
+   "year": "2020",
+   "director": "Nguyễn Quang Dũng",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/cc/Tiec_trang_mau_poster.jpg",
+   "poster_page": "https://vi.wikipedia.org/wiki/Ti%E1%BB%87c_tr%C4%83ng_m%C3%A1u"
+  },
+  {
+   "id": 44,
+   "title": "Schindler's List",
+   "year": "1993",
+   "director": "Steven Spielberg",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/38/Schindler%27s_List_movie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Schindler%27s_List"
+  },
+  {
+   "id": 45,
+   "title": "The Odyssey",
+   "year": "2026",
+   "director": "Christopher Nolan",
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/90/The_Odyssey_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Odyssey_%282026_film%29"
+  },
+  {
+   "id": 46,
+   "title": "Mưa trên cánh bướm",
+   "year": "2024",
+   "director": "Dương Diệu Linh",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/e/e2/Don%27t_Cry%2C_Butterfly.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Don%27t_Cry%2C_Butterfly"
+  },
+  {
+   "id": 47,
+   "title": "Mickey 17",
+   "year": "2025",
+   "director": "Bong Joon-ho",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/2d/Mickey_17_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mickey_17"
+  },
+  {
+   "id": 48,
+   "title": "Spider Man: Brand New Day",
+   "year": "2026",
+   "director": "Destin Daniel Cretton",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/9a/Spider-Man_Brand_New_Day_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Spider-Man%3A_Brand_New_Day"
+  },
+  {
+   "id": 49,
+   "title": "Xa ngoài kia nơi loài tôm hát",
+   "year": "2022",
+   "director": "Olivia Newman",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/23/Where_the_Crawdads_Sing_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Where_the_Crawdads_Sing_%28film%29"
+  },
+  {
+   "id": 50,
+   "title": "Norwegian wood",
+   "year": "2010",
+   "director": "Trần Anh Hùng",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/28/Norwegian-wood_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Norwegian_Wood_%28film%29"
+  },
+  {
+   "id": 51,
+   "title": "Thám tử cừu",
+   "year": "2026",
+   "director": "Kyle Balda",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8f/The_Sheep_Detectives_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Sheep_Detectives"
+  },
+  {
+   "id": 52,
+   "title": "Perfect days",
+   "year": "2023",
+   "director": "Wim Wenders",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/c9/Perfect_Days_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Perfect_Days"
+  },
+  {
+   "id": 53,
+   "title": "La la land",
+   "year": "2016",
+   "director": "Damien Chazelle",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/ab/La_La_Land_%28film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/La_La_Land"
+  },
+  {
+   "id": 54,
+   "title": "Forrest Gump",
+   "year": "1994",
+   "director": "Robert Zemeckis",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Forrest_Gump"
+  },
+  {
+   "id": 55,
+   "title": "No country for old man",
+   "year": "2007",
+   "director": "Joel Coen, Ethan Coen",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8b/No_Country_for_Old_Men_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/No_Country_for_Old_Men"
+  },
+  {
+   "id": 56,
+   "title": "One battle after another",
+   "year": "2025",
+   "director": "Paul Thomas Anderson",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5d/One_Battle_After_Another.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/One_Battle_After_Another"
+  },
+  {
+   "id": 57,
+   "title": "Mystic River",
+   "year": "2003",
+   "director": "Clint Eastwood",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/93/Mystic_River_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mystic_River_%28film%29"
+  },
+  {
+   "id": 58,
+   "title": "Prisoner",
+   "year": "2013",
+   "director": "Denis Villeneuve",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/63/Prisoners2013Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Prisoners_%282013_film%29"
+  },
+  {
+   "id": 59,
+   "title": "Call me by your name",
+   "year": "2017",
+   "director": "Luca Guadagnino",
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/c9/CallMeByYourName2017.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Call_Me_by_Your_Name_%28film%29"
+  },
+  {
+   "id": 60,
+   "title": "Cánh đồng bất tận",
+   "year": "2010",
+   "director": "Nguyễn Phan Quang Bình",
+   "country": "Việt Nam",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/ad/The_Floating_Lives_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Floating_Lives"
+  },
+  {
+   "id": 61,
+   "title": "The drama",
+   "year": "2026",
+   "director": "Kristoffer Borgli",
+   "country": "Mỹ",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/54/The_Drama_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Drama_%28film%29"
+  },
+  {
+   "id": 62,
+   "title": "Monster",
+   "year": "2023",
+   "director": "Hirokazu Kore-eda",
+   "country": "Nhật Bản",
+   "review": "Một nửa sự thật không phải sự thật.",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Monster_2023_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Monster_%282023_Japanese_film%29"
+  },
+  {
+   "id": 63,
+   "title": "Primetime",
+   "year": "2026",
+   "director": "Lance Oppenheim",
+   "country": "Mỹ",
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/f2/Primetime_poster.jpeg",
+   "poster_page": "https://en.wikipedia.org/wiki/Primetime_(film)"
+  },
+  {
+   "id": 64,
+   "title": "Primal Fear",
+   "year": "1996",
+   "director": "Gregory Hoblit",
+   "country": "Mỹ",
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/fc/Primal_Fear_%281996_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Primal_Fear_%28film%29"
+  },
+  {
+   "id": 65,
+   "title": "Những đứa trẻ trong sương",
+   "year": "2021",
+   "director": "Hà Lệ Diễm",
+   "country": "Việt Nam",
+   "review": "Những đứa trẻ trong sương từ góc nhìn của mình chính là phim kinh dị. Những ảo tưởng về việc được tự do lựa chọn của con người nơi đây làm mình thấy rất ngột ngạt. Cái bất lực của đạo diễn cũng là bất lực của người xem, khi phải nhìn Di bị kéo đi như con vật, mặc con bé la hét dãy dụa mà không một ai dừng tay, kể cả bố mẹ ruột Di. Di thoát khỏi móng vuốt của đàng trai, nhưng chưa thoát được nhà tù của hủ tục và những suy nghĩ lạc hậu, cũng như rất nhiều người phụ nữ và bé gái khác nơi đây.",
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/2/27/Nhungduatretrongsuong.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Nh%E1%BB%AFng_%C4%91%E1%BB%A9a_tr%E1%BA%BB_trong_s%C6%B0%C6%A1ng"
+  },
+  {
+   "id": 66,
+   "title": "Đồi gió hú",
+   "year": "2026",
+   "director": "Emerald Fennell",
+   "country": "Anh/ Mỹ",
+   "score": 6.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/f9/Wuthering_Heights_%282026_film%29_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Wuthering_Heights_%282026_film%29"
+  },
+  {
+   "id": 67,
+   "title": "Mộ đom đóm",
+   "year": "1988",
+   "director": "Takahata Isao",
+   "country": "Nhật Bản",
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a5/Grave_of_the_Fireflies_Japanese_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies"
+  },
+  {
+   "id": 68,
+   "title": "Your name",
+   "director": "Makoto Shinkai",
+   "country": "Nhật Bản",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/0b/Your_Name_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Your_Name"
+  },
+  {
+   "id": 69,
+   "title": "Django Unchained",
+   "year": "2012",
+   "director": "Quentin Tarantino",
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8b/Django_Unchained_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Django_Unchained"
+  },
+  {
+   "id": 70,
+   "title": "12 Angry Men",
+   "score": 10.0,
+   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/12_Angry_Men_%281957_film_poster%29.jpg/500px-12_Angry_Men_%281957_film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "poster_page": "https://en.wikipedia.org/wiki/12_Angry_Men"
+  },
+  {
+   "id": 71,
+   "title": "Arrival",
+   "year": "2016",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Arrival_%28film%29"
+  },
+  {
+   "id": 72,
+   "title": "Bi đừng sợ",
+   "year": "2010",
+   "score": 6.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/d/dd/Bi_%C4%91%E1%BB%ABng_s%E1%BB%A3_poster.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Bi%2C_%C4%91%E1%BB%ABng_s%E1%BB%A3%21"
+  },
+  {
+   "id": 73,
+   "title": "Look Back",
+   "year": "2026",
+   "score": 9.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/42/Look_Back_%282026%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Look_Back_%282026_film%29"
+  }
+ ]
+}

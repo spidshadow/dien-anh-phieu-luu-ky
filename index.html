@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e0457b">
+  <title>Điện ảnh phiêu lưu ký</title>
+  <meta name="description" content="Những bộ phim mình đã xem, kèm điểm và review.">
+  <meta property="og:title" content="Điện ảnh phiêu lưu ký">
+  <meta property="og:description" content="Những bộ phim mình đã xem, kèm điểm và review.">
+  <meta property="og:image" content="icons/app-phim.png">
+  <link rel="icon" type="image/png" href="icons/app-phim-180.png?v=1">
+  <link rel="apple-touch-icon" href="icons/app-phim-180.png?v=1">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 760px; }
+    .cap .no { color: var(--muted); font-weight: 700; margin-right: 4px; }
+    .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
+    .mv { appearance: none; border: 1px solid var(--line); background: var(--card); color: inherit; text-align: left; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer; font: inherit; display: flex; flex-direction: column; }
+    .mv:active { opacity: .8; }
+    .mv.has-rv { border: 3px solid #2fb170; box-shadow: 0 0 0 3px rgba(47,177,112,.18), 0 6px 16px rgba(47,177,112,.22); }
+    .mv.has-rv .cap b::before { content: "✍️ "; }
+    .poster { position: relative; aspect-ratio: 2/3; width: 100%; background: linear-gradient(135deg, #ffe3ec, #dff3ff); overflow: hidden; }
+    .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-weight: 800; font-size: 17px; line-height: 1.25; color: #3a2e2a; }
+    .score { position: absolute; top: 8px; right: 8px; min-width: 40px; padding: 3px 8px; border-radius: 99px; font-weight: 800; font-size: 14px; text-align: center; color: #fff; background: #8a7a72; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    .s10 { background: #e0457b; } .s9 { background: #ff8fab; color: #4a1024; } .s8 { background: #f4a261; color: #3d2104; } .s7 { background: #8ecae6; color: #08324a; } .s6 { background: #a8a29e; }
+    .rv { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #2fb170; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    .mv .cap { padding: 8px 10px 10px; }
+    .mv .cap b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.3; }
+    .mv .cap small { color: var(--muted); font-size: 12px; }
+    dialog { border: 0; padding: 0; border-radius: 20px; max-width: 560px; width: calc(100% - 24px); background: var(--card); color: var(--ink); max-height: 90vh; }
+    dialog::backdrop { background: rgba(20, 12, 16, .55); }
+    .dl { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 16px; }
+    .dl .poster { border-radius: 12px; }
+    .dl h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+    .dl .meta { color: var(--muted); font-size: 14px; }
+    .bigscore { font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1; margin: 8px 0 2px; }
+    .bigscore small { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .review { padding: 0 16px 16px; white-space: pre-line; font-size: 16px; line-height: 1.6; }
+    .review.empty { color: var(--muted); font-size: 14px; }
+    .desc { padding: 0 16px 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .desc:empty { display: none; }
+    .dfoot { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 16px; gap: 10px; }
+    header.sticky { position: sticky; top: 0; z-index: 30; display: block; max-width: none; background: linear-gradient(120deg, #e0457b, #ff8fab 55%, #ffb35c); padding: 10px 18px; box-shadow: 0 4px 16px rgba(224,69,123,.28); }
+    .hbar { max-width: 724px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+    .brand2 { display: flex; align-items: center; gap: 8px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.18); font-weight: 800; font-size: 16px; line-height: 1.15; }
+    .brand2 img { height: 36px; width: auto; background: #fff; border-radius: 10px; padding: 2px; }
+    @media (max-width: 430px) { header.sticky { padding: 8px 10px; } .brand2 { font-size: 13.5px; gap: 6px; } .brand2 img { height: 30px; } }
+    @media (max-width: 420px) { .dl { grid-template-columns: 96px 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="sticky">
+    <div class="hbar">
+      <div class="brand2"><img src="icons/logo-ngua-ml.png?v=1" alt="" width="40" height="36"><span>Điện ảnh<br>phiêu lưu ký</span></div>
+    </div>
+  </header>
+  <main>
+    <div class="mgrid" id="grid"><p class="muted">Đang tải danh sách phim...</p></div>
+  </main>
+
+  <dialog id="dlg"></dialog>
+
+  <script src="config.js"></script>
+  <script>
+  // Trang chỉ đọc: lấy danh sách từ bản CSV công khai của Google Sheet, không có đường nào ghi vào sheet.
+  // Mọi nội dung chèn vào DOM đều qua textContent để tránh XSS.
+  const $ = (s) => document.querySelector(s);
+  function h(tag, attrs = {}, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+    return el;
+  }
+  const safe = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
+  const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1)).replace(".", ",");
+  const tier = (s) => (s >= 10 ? "s10" : s >= 9 ? "s9" : s >= 8 ? "s8" : s >= 7 ? "s7" : "s6");
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
+  const pkey = (t, y) => norm(t) + "|" + (y || "");
+  const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (_) { return d; } };
+
+  function poster(src, title, extra) {
+    const box = h("div", { class: "poster" });
+    const ph = h("div", { class: "ph" }, title);
+    if (safe(src)) {
+      const img = h("img", { src, alt: "Poster " + title, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+      img.addEventListener("error", () => img.replaceWith(ph));
+      box.append(img);
+    } else box.append(ph);
+    if (extra) box.append(...extra.filter(Boolean));
+    return box;
+  }
+
+  let MOVIES = [], REF = new Map(), NO = new Map(), waiting = false;
+  const PKEY = "dapk-poster-v1", DKEY = "dapk-desc-v1", RKEY = "dapk-sheet-rows-v1";
+  const PC = load(PKEY, {}), DC = load(DKEY, {});
+
+  function paintGrid() {
+    if (waiting) return;
+    NO = new Map([...MOVIES].sort((a, b) => a.id - b.id).map((m, i) => [m, i + 1]));
+    const ms = [...MOVIES].sort((a, b) => b.id - a.id);
+    $("#grid").replaceChildren(...(ms.length ? ms.map((m) => h("button", { class: "mv" + (m.review ? " has-rv" : ""), type: "button", onclick: () => open(m) },
+      poster(m.poster, m.title, [h("span", { class: "score " + tier(m.score) }, fmt(m.score)), m.review ? h("span", { class: "rv" }, "Có review") : null]),
+      h("div", { class: "cap" }, h("b", {}, h("span", { class: "no" }, NO.get(m) + "."), m.title), h("small", {}, [m.year, m.director].filter(Boolean).join(" · ")))))
+      : [h("p", { class: "muted" }, "Chưa có phim nào.")]));
+  }
+
+  function descBox(m) {
+    const k = pkey(m.title, m.year);
+    if (!m.desc && DC[k]) Object.assign(m, DC[k]);
+    const box = h("div", { class: "desc" }, m.desc || "");
+    if (!m.desc && !DC[k]) findInfo(m.title, m.year).then((i) => {
+      DC[k] = i && i.desc ? { desc: i.desc } : { desc: "" }; store(DKEY, DC);
+      if (i && i.desc) { m.desc = i.desc; box.textContent = i.desc; }
+    });
+    return box;
+  }
+
+  function open(m) {
+    const meta = [m.year, m.country, m.genre].filter(Boolean).join(" · ");
+    const src = safe(m.poster_page);
+    $("#dlg").replaceChildren(
+      h("div", { class: "dl" }, poster(m.poster, m.title),
+        h("div", {}, h("h3", {}, m.title), m.director ? h("div", { class: "meta" }, "Đạo diễn: " + m.director) : null,
+          meta ? h("div", { class: "meta" }, meta) : null,
+          h("div", { class: "bigscore" }, fmt(m.score), h("small", {}, " /10")))),
+      descBox(m),
+      m.review ? h("div", { class: "review" }, m.review) : h("div", { class: "review empty" }, "Chưa có review cho phim này."),
+      h("div", { class: "dfoot" },
+        src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: " + (/kitsu\.app/.test(src) ? "Kitsu" : "Wikipedia")) : h("span"),
+        h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng")));
+    $("#dlg").showModal();
+  }
+  $("#dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+  // ---------- Đọc Google Sheet (bản "Xuất bản lên web" dạng CSV của tab 2026, chỉ đọc) ----------
+  const csvUrl = () => { const u = (window.SITE_CONFIG || {}).SHEET_CSV || ""; return /^https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[\w-]+\/pub\?/.test(u) ? u : ""; };
+  // CSV có ô nhiều dòng và dấu ngoặc kép (review), nên tách theo đúng chuẩn.
+  function parseCSV(t) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  // Cột: A STT, B Tên phim, C Năm, D Điểm, E Đạo diễn, F Quốc gia, G Thể loại, H IMDb, I Nhận xét.
+  const csvRows = (t) => parseCSV(t).map((r) => {
+    const sc = String(r[3] || "").replace(",", ".").trim();
+    return { stt: Number(r[0]) || 0, title: String(r[1] || "").trim(), year: String(r[2] || "").trim(),
+      score: sc === "" || isNaN(Number(sc)) ? null : Number(sc), director: String(r[4] || "").trim(),
+      country: String(r[5] || "").trim(), genre: String(r[6] || "").trim(), review: String(r[8] || "").trim() };
+  }).filter((x) => x.stt > 0 && x.title);
+  function fromSheet(rows) {
+    const want = [];
+    MOVIES = rows.filter((r) => typeof r.score === "number" && r.title).map((r) => {
+      const b = REF.get(r.stt) || {};
+      const title = b.title || String(r.title).trim();
+      const m = { ...b, id: r.stt, title, year: String(r.year || b.year || ""), score: Math.min(10, Math.max(0, r.score)),
+        director: r.director && !/chưa xác định/i.test(r.director) ? r.director : (b.director || ""),
+        country: r.country || b.country || "", genre: r.genre || b.genre || "", review: r.review || "" };
+      if (!m.poster) { const c = PC[pkey(title, m.year)]; if (c) Object.assign(m, c); else want.push(m); }
+      return m;
+    });
+    for (const m of want.slice(0, 8)) findPoster(m.title, m.year).then((p) => {
+      PC[pkey(m.title, m.year)] = p || { poster: "" }; store(PKEY, PC);
+      if (p) { Object.assign(m, p); paintGrid(); }
+    });
+  }
+  let pulled = 0;
+  async function sheetPull() {
+    if (!csvUrl()) return false;
+    pulled = Date.now();
+    try {
+      const r = await fetch(csvUrl() + "&t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(String(r.status));
+      const rows = csvRows(await r.text());
+      if (!rows.length) throw new Error("empty");
+      store(RKEY, rows);
+      fromSheet(rows); waiting = false; paintGrid(); return true;
+    } catch (_) { if (waiting) { waiting = false; paintGrid(); } return false; }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - pulled > 60000) sheetPull(); });
+
+  // ---------- Tìm poster, mô tả cho phim mới (Wikipedia, Wikidata, Kitsu - không cần key) ----------
+  async function wikiPoster(lang, title, year) {
+    const word = lang === "vi" ? "phim" : "film";
+    const qs = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", generator: "search",
+      gsrsearch: (title + " " + (year || "") + " " + word).trim(), gsrlimit: "5", prop: "pageimages|description", piprop: "thumbnail", pithumbsize: "500", pilicense: "any" });
+    const r = await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + qs);
+    const pages = (((await r.json()).query || {}).pages || []).sort((a, b) => a.index - b.index)
+      .filter((x) => x.thumbnail && /\b(film|movie|phim|anime)\b/i.test(x.description || ""));
+    const p = (year && pages.find((x) => (x.description || "").includes(String(year)))) || pages[0];
+    return p ? { poster: p.thumbnail.source, poster_page: "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_")) } : null;
+  }
+  async function kitsuFind(title, fields) {
+    const r = await fetch("https://kitsu.app/api/edge/anime?" + new URLSearchParams({ "filter[text]": title, "page[limit]": "3", "fields[anime]": fields }));
+    const want = norm(title).replace(/[^a-z0-9]/g, "");
+    return ((await r.json()).data || []).find((x) => [x.attributes.canonicalTitle, ...Object.values(x.attributes.titles || {})]
+      .some((t) => { const n = norm(t).replace(/[^a-z0-9]/g, ""); return n && (n.includes(want) || want.includes(n)); }));
+  }
+  async function kitsuPoster(title) {
+    const a = await kitsuFind(title, "canonicalTitle,titles,posterImage"), img = a && a.attributes.posterImage;
+    return img ? { poster: img.large || img.original, poster_page: "https://kitsu.app/anime/" + a.id } : null;
+  }
+  async function findPoster(title, year) {
+    for (const f of [() => wikiPoster("en", title, year), () => wikiPoster("vi", title, year), () => kitsuPoster(title)]) {
+      try { const p = await f(); if (p && safe(p.poster)) return p; } catch (_) {}
+    }
+    return null;
+  }
+  const wq = async (lang, params) => (await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", ...params }))).json();
+  const wd = async (params) => (await fetch("https://www.wikidata.org/w/api.php?" + new URLSearchParams({ action: "wbgetentities", format: "json", origin: "*", ...params }))).json();
+  async function wikiInfo(lang, title, year) {
+    const word = lang === "vi" ? "phim" : "film";
+    const pages = ((await wq(lang, { generator: "search", gsrsearch: (title + " " + (year || "") + " " + word).trim(), gsrlimit: "5",
+      prop: "pageprops|description", ppprop: "wikibase_item" })).query || {}).pages || [];
+    const base = (t) => norm(t.replace(/\s*\([^()]*\)$/, ""));
+    const same = (x) => base(x.title) === norm(title);
+    const qw = norm(title).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const near = (x) => { const w = new Set(base(x.title).split(/[^\p{L}\p{N}]+/u)); return qw.length && qw.filter((t) => w.has(t)).length / qw.length >= 0.6; };
+    const films = pages.sort((a, b) => a.index - b.index).filter((x) => x.pageprops && x.pageprops.wikibase_item && near(x)
+      && (/\b(film|movie|phim)\b/i.test(x.description || "") || (same(x) && (!x.description || /\banime\b/i.test(x.description)))));
+    const p = films.find((x) => same(x) && (!year || (x.description || "").includes(String(year)))) || films.find(same)
+      || (year && films.find((x) => (x.description || "").includes(String(year)))) || films[0];
+    if (!p) return null;
+    const q = p.pageprops.wikibase_item;
+    const e = ((await wd({ ids: q, props: "sitelinks", sitefilter: "viwiki|enwiki" })).entities || {})[q] || {};
+    const sl = e.sitelinks || {}, src = sl.viwiki ? ["vi", sl.viwiki.title] : sl.enwiki ? ["en", sl.enwiki.title] : [lang, p.title];
+    const ex = ((await wq(src[0], { prop: "extracts", exintro: "1", explaintext: "1", exsentences: "3", titles: src[1] })).query || {}).pages || [];
+    const desc = ((ex[0] || {}).extract || "").replace(/\s*\([^()]*\)/, "").trim().slice(0, 600);
+    return desc ? { desc } : null;
+  }
+  async function kitsuInfo(title) {
+    const a = await kitsuFind(title, "canonicalTitle,titles,synopsis");
+    return a ? { desc: (a.attributes.synopsis || "").split("\n")[0].slice(0, 600) } : null;
+  }
+  async function findInfo(title, year) {
+    for (const f of [() => wikiInfo("en", title, year), () => wikiInfo("vi", title, year), () => kitsuInfo(title)]) {
+      try { const i = await f(); if (i && i.desc) return i; } catch (_) {}
+    }
+    return null;
+  }
+
+  // ---------- Load ----------
+  // movies.json giữ poster sẵn cho các phim cũ. Bản sheet đọc lần trước hiện ngay, rồi đọc sheet mới thay vào.
+  fetch("movies.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).catch(() => ({ movies: [] })).then((d) => {
+    const base = (d.movies || []).filter((m) => typeof m.score === "number");
+    REF = new Map(base.map((m) => [m.id, m]));
+    const cached = load(RKEY, null);
+    if (Array.isArray(cached)) { fromSheet(cached); paintGrid(); }
+    else if (csvUrl()) { waiting = true; $("#grid").replaceChildren(h("p", { class: "muted" }, "Đang tải danh sách phim...")); }
+    else { MOVIES = base; paintGrid(); }
+    sheetPull().then((ok) => { if (!ok && !MOVIES.length) { MOVIES = base; paintGrid(); } });
+  });
+  </script>
+</body>
+</html>
