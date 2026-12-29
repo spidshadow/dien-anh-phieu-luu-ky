@@ -64,7 +64,7 @@
 
   <script src="config.js"></script>
   <script>
-  // Trang chỉ đọc: lấy danh sách từ bản CSV công khai của Google Sheet, không có đường nào ghi vào sheet.
+  // Trang chỉ đọc: lấy danh sách từ Google Sheet (chỉ gọi GET), không có chỗ nào ghi dữ liệu.
   // Mọi nội dung chèn vào DOM đều qua textContent để tránh XSS.
   const $ = (s) => document.querySelector(s);
   function h(tag, attrs = {}, ...kids) {
@@ -125,7 +125,6 @@
 
   function open(m) {
     const meta = [m.year, m.country, m.genre].filter(Boolean).join(" · ");
-    const src = safe(m.poster_page);
     $("#dlg").replaceChildren(
       h("div", { class: "dl" }, poster(m.poster, m.title),
         h("div", {}, h("h3", {}, m.title), m.director ? h("div", { class: "meta" }, "Đạo diễn: " + m.director) : null,
@@ -134,35 +133,14 @@
       descBox(m),
       m.review ? h("div", { class: "review" }, m.review) : h("div", { class: "review empty" }, "Chưa có review cho phim này."),
       h("div", { class: "dfoot" },
-        src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: " + (/kitsu\.app/.test(src) ? "Kitsu" : "Wikipedia")) : h("span"),
+        h("span"),
         h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng")));
     $("#dlg").showModal();
   }
   $("#dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
-  // ---------- Đọc Google Sheet (bản "Xuất bản lên web" dạng CSV của tab 2026, chỉ đọc) ----------
-  const csvUrl = () => { const u = (window.SITE_CONFIG || {}).SHEET_CSV || ""; return /^https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[\w-]+\/pub\?/.test(u) ? u : ""; };
-  // CSV có ô nhiều dòng và dấu ngoặc kép (review), nên tách theo đúng chuẩn.
-  function parseCSV(t) {
-    const rows = []; let row = [], cell = "", q = false;
-    for (let i = 0; i < t.length; i++) {
-      const c = t[i];
-      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
-      else if (c === '"') q = true;
-      else if (c === ",") { row.push(cell); cell = ""; }
-      else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
-      else cell += c;
-    }
-    if (cell || row.length) { row.push(cell); rows.push(row); }
-    return rows;
-  }
-  // Cột: A STT, B Tên phim, C Năm, D Điểm, E Đạo diễn, F Quốc gia, G Thể loại, H IMDb, I Nhận xét.
-  const csvRows = (t) => parseCSV(t).map((r) => {
-    const sc = String(r[3] || "").replace(",", ".").trim();
-    return { stt: Number(r[0]) || 0, title: String(r[1] || "").trim(), year: String(r[2] || "").trim(),
-      score: sc === "" || isNaN(Number(sc)) ? null : Number(sc), director: String(r[4] || "").trim(),
-      country: String(r[5] || "").trim(), genre: String(r[6] || "").trim(), review: String(r[8] || "").trim() };
-  }).filter((x) => x.stt > 0 && x.title);
+  // ---------- Đọc Google Sheet ----------
+  const sheetId = () => (window.SITE_CONFIG || {}).SHEET || "";
   function fromSheet(rows) {
     const want = [];
     MOVIES = rows.filter((r) => typeof r.score === "number" && r.title).map((r) => {
@@ -181,15 +159,14 @@
   }
   let pulled = 0;
   async function sheetPull() {
-    if (!csvUrl()) return false;
+    if (!sheetId()) return false;
     pulled = Date.now();
     try {
-      const r = await fetch(csvUrl() + "&t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) throw new Error(String(r.status));
-      const rows = csvRows(await r.text());
-      if (!rows.length) throw new Error("empty");
-      store(RKEY, rows);
-      fromSheet(rows); waiting = false; paintGrid(); return true;
+      const r = await fetch("https://script.google.com/macros/s/" + sheetId() + "/exec?t=" + Date.now(), { cache: "no-store" });
+      const j = await r.json();
+      if (!j || !j.ok || !Array.isArray(j.rows)) throw new Error("sheet");
+      store(RKEY, j.rows);
+      fromSheet(j.rows); waiting = false; paintGrid(); return true;
     } catch (_) { if (waiting) { waiting = false; paintGrid(); } return false; }
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - pulled > 60000) sheetPull(); });
@@ -261,7 +238,7 @@
     REF = new Map(base.map((m) => [m.id, m]));
     const cached = load(RKEY, null);
     if (Array.isArray(cached)) { fromSheet(cached); paintGrid(); }
-    else if (csvUrl()) { waiting = true; $("#grid").replaceChildren(h("p", { class: "muted" }, "Đang tải danh sách phim...")); }
+    else if (sheetId()) { waiting = true; $("#grid").replaceChildren(h("p", { class: "muted" }, "Đang tải danh sách phim...")); }
     else { MOVIES = base; paintGrid(); }
     sheetPull().then((ok) => { if (!ok && !MOVIES.length) { MOVIES = base; paintGrid(); } });
   });
