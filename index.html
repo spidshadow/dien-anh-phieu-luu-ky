@@ -41,6 +41,10 @@
     .review.empty { color: var(--muted); font-size: 14px; }
     .desc { padding: 0 16px 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
     .desc:empty { display: none; }
+    .hidden { display: none !important; }
+    .about { margin-top: 12px; }
+    .about summary { cursor: pointer; font-weight: 700; }
+    .about p { white-space: pre-line; font-size: 15px; line-height: 1.6; margin: 10px 0 0; }
     .dfoot { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 16px; gap: 10px; }
     header.sticky { position: sticky; top: 0; z-index: 30; display: block; max-width: none; background: linear-gradient(120deg, #e0457b, #ff8fab 55%, #ffb35c); padding: 10px 18px; box-shadow: 0 4px 16px rgba(224,69,123,.28); }
     .hbar { max-width: 724px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -59,6 +63,7 @@
     </div>
   </header>
   <main>
+    <details class="card about hidden" id="about"><summary>Disclaimer – Quan điểm cá nhân về tiêu chí thưởng thức phim</summary><p id="about-text"></p></details>
     <div class="mgrid" id="grid"><p class="muted">Đang tải danh sách phim...</p></div>
   </main>
 
@@ -232,6 +237,12 @@
     }
     return null;
   }
+
+  // Disclaimer: chép từ tab "Disclaimer" của sheet phim.
+  fetch("disclaimer.txt?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((t) => {
+    t = String(t || "").trim(); if (!t) return;
+    $("#about-text").textContent = t; $("#about").classList.remove("hidden");
+  }).catch(() => {});
 
   // ---------- Load ----------
   // movies.json giữ poster sẵn cho các phim cũ. Bản sheet đọc lần trước hiện ngay, rồi đọc sheet mới thay vào.
